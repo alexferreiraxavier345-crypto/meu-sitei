@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitReceitas AI</title>
+<style>
+body{font-family:Arial;background:#121212;color:#fff;text-align:center;margin:0}
+header{background:#1db954;padding:15px;font-size:22px}
+.container{padding:20px}
+button{padding:12px 20px;margin:5px;border:none;border-radius:8px;background:#1db954;color:#fff;font-size:16px}
+.card{background:#1e1e1e;padding:15px;margin:10px;border-radius:10px}
+</style>
+</head>
+<body>
+<header>💪 FitReceitas AI</header>
+
+<div class="container">
+<h3>Escolha seu treino</h3>
+<button onclick="mostrar('A')">Treino A</button>
+<button onclick="mostrar('B')">Treino B</button>
+<button onclick="mostrar('C')">Treino C</button>
+
+<div id="treino"></div>
+
+<h3>Gerar Receita Fitness</h3>
+<button onclick="receita()">Gerar Receita</button>
+<p id="receita"></p>
+</div>
+
+<script>
+const treinos={
+A:["Supino 4x10","Supino inclinado 4x10","Tríceps 3x12"],
+B:["Agachamento 4x10","Leg press 4x10","Panturrilha 3x15"],
+C:["Pulley frente 4x12","Pulley fechado 4x12","Bíceps 3x12"]
+};
+
+function mostrar(t){
+let html="";
+treinos[t].forEach(e=>{html+=`<div class='card'>${e}</div>`});
+document.getElementById('treino').innerHTML=html;
+}
+
+function receita(){
+const r=["Frango com batata doce","Omelete com aveia","Arroz integral com carne","Salada com atum","Panqueca de banana"];
+document.getElementById('receita').innerText=r[Math.floor(Math.random()*r.length)];
+}
+</script>
+
+</body>
+</html>
